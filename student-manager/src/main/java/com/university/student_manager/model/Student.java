@@ -1,45 +1,35 @@
 package com.university.student_manager.model;
 
+public class Student {
+    private Long id;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private int age;
 
-import com.university.student_manager.model.Student;
-import org.springframework.stereotype.Service;
+    public Student() {}
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-@Service
-public class StudentService {
-    private final List<Student> students = new ArrayList<>();
-    private Long nextId = 1L;
-
-    public List<Student> getAllStudents() {
-        return new ArrayList<>(students);
+    public Student(Long id, String firstName, String lastName, String email, int age) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.age = age;
     }
 
-    public Optional<Student> getStudentById(Long id) {
-        return students.stream()
-                .filter(s -> s.getId().equals(id))
-                .findFirst();
-    }
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public Student createStudent(Student student) {
-        student.setId(nextId++);
-        students.add(student);
-        return student;
-    }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public Optional<Student> updateStudent(Long id, Student updatedStudent) {
-        return getStudentById(id).map(existingStudent -> {
-            existingStudent.setFirstName(updatedStudent.getFirstName());
-            existingStudent.setLastName(updatedStudent.getLastName());
-            existingStudent.setEmail(updatedStudent.getEmail());
-            existingStudent.setAge(updatedStudent.getAge());
-            return existingStudent;
-        });
-    }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 
-    public boolean deleteStudent(Long id) {
-        return students.removeIf(s -> s.getId().equals(id));
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public int getAge() { return age; }
+    public void setAge(int age) { this.age = age; }
 }

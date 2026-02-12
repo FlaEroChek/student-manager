@@ -33,11 +33,13 @@ public class StudentController {
         return studentService.createStudent(student);
     }
 
+
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable Long id, @RequestBody Student student) {
         return studentService.updateStudent(id, student)
                 .orElseThrow(() -> new RuntimeException("Student not found"));
     }
+
 
     @DeleteMapping("/{id}")
     public void deleteStudent(@PathVariable Long id) {
@@ -45,5 +47,4 @@ public class StudentController {
             throw new RuntimeException("Student not found");
         }
     }
-
 }
